@@ -49,7 +49,7 @@ public class Gagent : MonoBehaviour
         {
             float distanceToTarger = Vector3.Distance(currentAction.target.transform.position, this.transform.position);
             if (currentAction.agent.hasPath &&
-                currentAction.agent.remainingDistance < 1f)
+                currentAction.agent.remainingDistance < 5.0f)
             {
                 Debug.Log("Distance to Goal: " + currentAction.agent.remainingDistance);
                 if (!invoked)
