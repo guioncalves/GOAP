@@ -2,17 +2,15 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class GoWaitingRoom : MonoBehaviour
+public class GoWaitingRoom : GAction
 {
-    // Start is called before the first frame update
-    void Start()
+    public override bool PrePerform()
     {
-        
+        return true;
     }
 
-    // Update is called once per frame
-    void Update()
+    public override bool PostPerform()
     {
-        
+        return true;
     }
 }
