@@ -1,3 +1,4 @@
+
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,13 +20,16 @@ public class SubGoal
 public class Gagent : MonoBehaviour
 {
     public List<GAction> actions = new List<GAction>();
-    public Dictionary<SubGoal, int> goals = new Dictionary<SubGoal, int>();
+
+    public Dictionary<SubGoal, int> goals =
+        new Dictionary<SubGoal, int>();
 
     GPlanner planner;
     Queue<GAction> actionQueue;
-    public GAction currentAction;
-    SubGoal currentGoal;
 
+    public GAction currentAction;
+
+    SubGoal currentGoal;
     bool invoked = false;
 
     protected virtual void Start()
@@ -38,6 +42,9 @@ public class Gagent : MonoBehaviour
 
     void CompleteAction()
     {
+        Debug.Log(gameObject.name + " terminou: " +
+            currentAction.GetType().Name);
+
         currentAction.running = false;
         currentAction.PostPerform();
         invoked = false;
@@ -47,11 +54,10 @@ public class Gagent : MonoBehaviour
     {
         if (currentAction != null && currentAction.running)
         {
-            float distanceToTarger = Vector3.Distance(currentAction.target.transform.position, this.transform.position);
-            if (currentAction.agent.hasPath &&
-                currentAction.agent.remainingDistance < 5.0f)
+            if (!currentAction.agent.pathPending &&
+                currentAction.agent.remainingDistance <=
+                Mathf.Max(1f, currentAction.agent.stoppingDistance))
             {
-                Debug.Log("Distance to Goal: " + currentAction.agent.remainingDistance);
                 if (!invoked)
                 {
                     Invoke("CompleteAction", currentAction.duration);
@@ -72,7 +78,8 @@ public class Gagent : MonoBehaviour
 
             foreach (KeyValuePair<SubGoal, int> sg in sortedGoals)
             {
-                actionQueue = planner.plan(actions, sg.Key.sgoals, null);
+                actionQueue = planner.plan(
+                    actions, sg.Key.sgoals, null);
 
                 if (actionQueue != null)
                 {

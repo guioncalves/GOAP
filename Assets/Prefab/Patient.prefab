@@ -2725,6 +2725,7 @@ GameObject:
   - component: {fileID: 1099068219}
   - component: {fileID: 1099068220}
   - component: {fileID: 1099068222}
+  - component: {fileID: 2225279820952864950}
   m_Layer: 0
   m_Name: Patient
   m_TagString: Untagged
@@ -2830,7 +2831,7 @@ MonoBehaviour:
   afterEffects:
   - key: isWaiting
     value: 0
-  agent: {fileID: 0}
+  agent: {fileID: 1099068217}
   running: 0
 --- !u!114 &1099068222
 MonoBehaviour:
@@ -2855,8 +2856,25 @@ MonoBehaviour:
   afterEffects:
   - key: hasRegistered
     value: 0
-  agent: {fileID: 0}
-  running: 0
+  agent: {fileID: 1099068217}
+  running: 1
+--- !u!114 &2225279820952864950
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7881807149238628900}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc81d49b8e0e86b47bea1d742f74a12a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  thisAgent: {fileID: 1099068219}
+  agentName: Patient
+  currentAction: None
+  actions: 
+  goals: 
 --- !u!1 &7927236269272520591
 GameObject:
   m_ObjectHideFlags: 0

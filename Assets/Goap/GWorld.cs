@@ -7,11 +7,12 @@ public class GWorld
     private static readonly GWorld instance = new GWorld();
     private static WorldStates world;
 
+    private Queue<GameObject> patients = new Queue<GameObject>();
+
     static GWorld()
     {
         world = new WorldStates();
     }
-
 
     private GWorld()
     {
@@ -19,7 +20,7 @@ public class GWorld
 
     public static GWorld Instance
     {
-        get {  return instance; }
+        get { return instance; }
     }
 
     public WorldStates GetWorld()
@@ -27,15 +28,16 @@ public class GWorld
         return world;
     }
 
-    // Start is called before the first frame update
-    void Start()
+    public void AddPatient(GameObject patient)
     {
-        
+        patients.Enqueue(patient);
     }
 
-    // Update is called once per frame
-    void Update()
+    public GameObject RemovePatient()
     {
-        
+        if (patients.Count == 0)
+            return null;
+
+        return patients.Dequeue();
     }
 }

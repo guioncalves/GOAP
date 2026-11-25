@@ -11,6 +11,11 @@ public class GoWaitingRoom : GAction
 
     public override bool PostPerform()
     {
+        GWorld.Instance.AddPatient(gameObject);
+        GWorld.Instance.GetWorld().ModifyState("Waiting", 1);
+
+        Debug.Log("Paciente chegou à sala de espera");
+
         return true;
     }
 }
