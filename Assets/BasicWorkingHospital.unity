@@ -1439,10 +1439,13 @@ MonoBehaviour:
   preConditions:
   - key: Waiting
     value: 1
+  - key: FreeCubicle
+    value: 1
   afterEffects:
   - key: treatPatient
     value: 1
   agent: {fileID: 0}
+  inventory: {fileID: 0}
   running: 0
 --- !u!114 &989714463
 MonoBehaviour:
@@ -1457,6 +1460,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   actions: []
+  inventory: {fileID: 0}
   currentAction: {fileID: 0}
 --- !u!1 &1000317771
 GameObject:

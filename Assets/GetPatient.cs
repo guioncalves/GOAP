@@ -5,6 +5,8 @@ using UnityEngine;
 
 public class GetPatient : GAction
 {
+    GameObject resource;
+
     public override bool PrePerform()
     {
         target = GWorld.Instance.RemovePatient();
@@ -14,14 +16,28 @@ public class GetPatient : GAction
 
         Debug.Log("Enfermeira vai buscar: " + target.name);
 
-        GWorld.Instance.GetWorld().ModifyState("Waiting", -1);
+        resource = GWorld.Instance.RemoveCubicle();
+
+        if (resource != null)
+            inventory.AddItem(resource);
+        else
+        {
+            GWorld.Instance.AddPatient(target);
+            target = null;
+            return false;
+        }
+
+        GWorld.Instance.GetWorld().ModifyState("FreeCubicle", -1);
 
         return true;
     }
 
     public override bool PostPerform()
     {
-        Debug.Log("Enfermeira chegou ao paciente");
+        GWorld.Instance.GetWorld().ModifyState("Waiting", -1);
+
+        if (target)
+            target.GetComponent<Gagent>().inventory.AddItem(resource);
 
         return true;
     }

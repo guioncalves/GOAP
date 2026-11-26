@@ -20,6 +20,7 @@ public abstract class GAction : MonoBehaviour
 
     public WorldStates agentBeliefs;
 
+    public GInventory inventory;
     public bool running = false;
 
     public GAction()

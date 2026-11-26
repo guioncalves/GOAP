@@ -1,4 +1,3 @@
-
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,24 +19,37 @@ public class SubGoal
 public class Gagent : MonoBehaviour
 {
     public List<GAction> actions = new List<GAction>();
-
-    public Dictionary<SubGoal, int> goals =
-        new Dictionary<SubGoal, int>();
+    public Dictionary<SubGoal, int> goals = new Dictionary<SubGoal, int>();
+    public GInventory inventory = new GInventory();
+    public WorldStates beliefs = new WorldStates();
 
     GPlanner planner;
     Queue<GAction> actionQueue;
-
     public GAction currentAction;
-
     SubGoal currentGoal;
     bool invoked = false;
 
     protected virtual void Start()
     {
+        // Garantir que o inventário existe
+        if (inventory == null)
+        {
+            inventory = new GInventory();
+        }
+
         GAction[] acts = GetComponents<GAction>();
 
         foreach (GAction a in acts)
+        {
+            // Partilhar o inventário do agente
+            a.inventory = inventory;
+
             actions.Add(a);
+
+            Debug.Log(gameObject.name + " | " +
+                a.actionName + " | Inventory null: " +
+                (a.inventory == null));
+        }
     }
 
     void CompleteAction()
