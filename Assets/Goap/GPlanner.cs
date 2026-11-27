@@ -1,3 +1,4 @@
+
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -9,18 +10,43 @@ public class Node
     public Dictionary<string, int> state;
     public GAction action;
 
-    public Node(Node parent, float cost, Dictionary<string, int> state, GAction action)
+    public Node(Node parent, float cost,
+        Dictionary<string, int> state, GAction action)
     {
         this.parent = parent;
         this.cost = cost;
         this.state = new Dictionary<string, int>(state);
         this.action = action;
     }
+
+    public Node(Node parent, float cost,
+        Dictionary<string, int> state,
+        Dictionary<string, int> beliefstates,
+        GAction action)
+    {
+        this.parent = parent;
+        this.cost = cost;
+        this.state = new Dictionary<string, int>(state);
+
+        if (beliefstates != null)
+        {
+            foreach (KeyValuePair<string, int> b in beliefstates)
+            {
+                if (!this.state.ContainsKey(b.Key))
+                    this.state.Add(b.Key, b.Value);
+            }
+        }
+
+        this.action = action;
+    }
 }
 
 public class GPlanner
 {
-    public Queue<GAction> plan(List<GAction> actions, Dictionary<string, int> goal, WorldStates states)
+    public Queue<GAction> plan(
+        List<GAction> actions,
+        Dictionary<string, int> goal,
+        WorldStates beliefstates)
     {
         List<GAction> usableActions = new List<GAction>();
 
@@ -32,7 +58,13 @@ public class GPlanner
 
         List<Node> leaves = new List<Node>();
 
-        Node start = new Node(null, 0, GWorld.Instance.GetWorld().GetStates(), null);
+        Node start = new Node(
+            null,
+            0,
+            GWorld.Instance.GetWorld().GetStates(),
+            beliefstates != null ? beliefstates.GetStates() : null,
+            null
+        );
 
         bool success = BuildGraph(start, leaves, usableActions, goal);
 
@@ -85,7 +117,11 @@ public class GPlanner
         return queue;
     }
 
-    private bool BuildGraph(Node parent, List<Node> leaves, List<GAction> usableActions, Dictionary<string, int> goal)
+    private bool BuildGraph(
+        Node parent,
+        List<Node> leaves,
+        List<GAction> usableActions,
+        Dictionary<string, int> goal)
     {
         bool foundPath = false;
 
@@ -93,7 +129,8 @@ public class GPlanner
         {
             if (action.IsAchievableGiven(parent.state))
             {
-                Dictionary<string, int> currentState = new Dictionary<string, int>(parent.state);
+                Dictionary<string, int> currentState =
+                    new Dictionary<string, int>(parent.state);
 
                 foreach (KeyValuePair<string, int> eff in action.effects)
                 {
@@ -101,7 +138,12 @@ public class GPlanner
                         currentState.Add(eff.Key, eff.Value);
                 }
 
-                Node node = new Node(parent, parent.cost + action.cost, currentState, action);
+                Node node = new Node(
+                    parent,
+                    parent.cost + action.cost,
+                    currentState,
+                    action
+                );
 
                 if (GoalAchieved(goal, currentState))
                 {
@@ -110,9 +152,11 @@ public class GPlanner
                 }
                 else
                 {
-                    List<GAction> subset = ActionSubset(usableActions, action);
+                    List<GAction> subset =
+                        ActionSubset(usableActions, action);
 
-                    bool found = BuildGraph(node, leaves, subset, goal);
+                    bool found = BuildGraph(
+                        node, leaves, subset, goal);
 
                     if (found)
                         foundPath = true;
@@ -123,7 +167,9 @@ public class GPlanner
         return foundPath;
     }
 
-    private bool GoalAchieved(Dictionary<string, int> goal, Dictionary<string, int> state)
+    private bool GoalAchieved(
+        Dictionary<string, int> goal,
+        Dictionary<string, int> state)
     {
         foreach (KeyValuePair<string, int> g in goal)
         {
@@ -134,7 +180,8 @@ public class GPlanner
         return true;
     }
 
-    private List<GAction> ActionSubset(List<GAction> actions, GAction removeMe)
+    private List<GAction> ActionSubset(
+        List<GAction> actions, GAction removeMe)
     {
         List<GAction> subset = new List<GAction>();
 

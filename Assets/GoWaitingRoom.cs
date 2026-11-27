@@ -11,11 +11,9 @@ public class GoWaitingRoom : GAction
 
     public override bool PostPerform()
     {
-        GWorld.Instance.AddPatient(gameObject);
         GWorld.Instance.GetWorld().ModifyState("Waiting", 1);
-
-        Debug.Log("Paciente chegou à sala de espera");
-
+        GWorld.Instance.AddPatient(gameObject);
+        agentBeliefs.ModifyState("atHospital", 1);
         return true;
     }
 }

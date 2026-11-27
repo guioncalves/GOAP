@@ -90,9 +90,7 @@ public class Gagent : MonoBehaviour
 
             foreach (KeyValuePair<SubGoal, int> sg in sortedGoals)
             {
-                actionQueue = planner.plan(
-                    actions, sg.Key.sgoals, null);
-
+                actionQueue = planner.plan(actions, sg.Key.sgoals, null);
                 if (actionQueue != null)
                 {
                     currentGoal = sg.Key;

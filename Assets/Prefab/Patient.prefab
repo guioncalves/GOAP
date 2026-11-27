@@ -2722,10 +2722,12 @@ GameObject:
   - component: {fileID: 7880970886039044016}
   - component: {fileID: 1099068217}
   - component: {fileID: 1099068218}
-  - component: {fileID: 1099068219}
   - component: {fileID: 1099068220}
   - component: {fileID: 1099068222}
+  - component: {fileID: 1099068219}
   - component: {fileID: 2225279820952864950}
+  - component: {fileID: 4963330966001986438}
+  - component: {fileID: 6354826873679213783}
   m_Layer: 0
   m_Name: Patient
   m_TagString: Untagged
@@ -2793,21 +2795,8 @@ MonoBehaviour:
   - key: hasArrived
     value: 0
   agent: {fileID: 0}
+  inventory: {fileID: 0}
   running: 0
---- !u!114 &1099068219
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7881807149238628900}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 80c1a1c8762704c41bb2d963b07afd13, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  actions: []
-  currentAction: {fileID: 0}
 --- !u!114 &1099068220
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2832,6 +2821,7 @@ MonoBehaviour:
   - key: isWaiting
     value: 0
   agent: {fileID: 1099068217}
+  inventory: {fileID: 0}
   running: 0
 --- !u!114 &1099068222
 MonoBehaviour:
@@ -2857,7 +2847,23 @@ MonoBehaviour:
   - key: hasRegistered
     value: 0
   agent: {fileID: 1099068217}
+  inventory: {fileID: 0}
   running: 1
+--- !u!114 &1099068219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7881807149238628900}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80c1a1c8762704c41bb2d963b07afd13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  actions: []
+  inventory: {fileID: 0}
+  currentAction: {fileID: 0}
 --- !u!114 &2225279820952864950
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2875,6 +2881,58 @@ MonoBehaviour:
   currentAction: None
   actions: 
   goals: 
+--- !u!114 &4963330966001986438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7881807149238628900}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20793385ce99c6b48853b7073841bc26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  actionName: GetTreated
+  cost: 1
+  target: {fileID: 0}
+  targetTag: 
+  duration: 0
+  preConditions:
+  - key: atHospital
+    value: 0
+  afterEffects:
+  - key: isTreated
+    value: 0
+  agent: {fileID: 0}
+  inventory: {fileID: 0}
+  running: 0
+--- !u!114 &6354826873679213783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7881807149238628900}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81cf942233ea88c4191ee43390b34908, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  actionName: GoHome
+  cost: 1
+  target: {fileID: 0}
+  targetTag: Home
+  duration: 0
+  preConditions:
+  - key: isCured
+    value: 0
+  afterEffects:
+  - key: isHome
+    value: 0
+  agent: {fileID: 0}
+  inventory: {fileID: 0}
+  running: 0
 --- !u!1 &7927236269272520591
 GameObject:
   m_ObjectHideFlags: 0

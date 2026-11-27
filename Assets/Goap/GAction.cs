@@ -48,6 +48,9 @@ public abstract class GAction : MonoBehaviour
                 effects.Add(w.key, w.value);
             }
         }
+
+        inventory = this.GetComponent<Gagent>().inventory;
+        agentBeliefs = this.GetComponent<Gagent>().beliefs;
     }
 
     public bool IsAchievable()
