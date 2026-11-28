@@ -41,8 +41,8 @@ public class Gagent : MonoBehaviour
 
         foreach (GAction a in acts)
         {
-            // Partilhar o inventário do agente
             a.inventory = inventory;
+            a.agentBeliefs = beliefs;
 
             actions.Add(a);
 
@@ -90,7 +90,7 @@ public class Gagent : MonoBehaviour
 
             foreach (KeyValuePair<SubGoal, int> sg in sortedGoals)
             {
-                actionQueue = planner.plan(actions, sg.Key.sgoals, null);
+                actionQueue = planner.plan(actions, sg.Key.sgoals, beliefs);
                 if (actionQueue != null)
                 {
                     currentGoal = sg.Key;

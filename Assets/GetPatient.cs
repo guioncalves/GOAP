@@ -37,7 +37,12 @@ public class GetPatient : GAction
         GWorld.Instance.GetWorld().ModifyState("Waiting", -1);
 
         if (target)
-            target.GetComponent<Gagent>().inventory.AddItem(resource);
+        {
+            Gagent patient = target.GetComponent<Gagent>();
+
+            patient.inventory.AddItem(resource);
+            patient.beliefs.ModifyState("hasCubicle", 1);
+        }
 
         return true;
     }

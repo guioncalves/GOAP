@@ -1,4 +1,3 @@
-
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -107,11 +106,17 @@ public class GPlanner
             queue.Enqueue(a);
         }
 
+        foreach (var g in goal)
+        {
+            Debug.Log("GOAL: " + g.Key + " = " + g.Value);
+        }
+
         Debug.Log("The Plan is");
 
         foreach (GAction a in queue)
         {
-            Debug.Log("q: " + a.actionName);
+            Debug.Log(a.gameObject.name + " | q: "
+                + a.GetType().Name);
         }
 
         return queue;
@@ -134,6 +139,9 @@ public class GPlanner
 
                 foreach (KeyValuePair<string, int> eff in action.effects)
                 {
+                    Debug.Log("EFFECT: " + action.GetType().Name
+                        + " | " + eff.Key + " = " + eff.Value);
+
                     if (!currentState.ContainsKey(eff.Key))
                         currentState.Add(eff.Key, eff.Value);
                 }

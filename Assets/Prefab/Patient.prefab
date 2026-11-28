@@ -2897,13 +2897,15 @@ MonoBehaviour:
   cost: 1
   target: {fileID: 0}
   targetTag: 
-  duration: 0
+  duration: 5
   preConditions:
   - key: atHospital
-    value: 0
+    value: 1
+  - key: hasCubicle
+    value: 1
   afterEffects:
   - key: isTreated
-    value: 0
+    value: 1
   agent: {fileID: 0}
   inventory: {fileID: 0}
   running: 0
