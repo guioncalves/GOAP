@@ -2877,7 +2877,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   thisAgent: {fileID: 1099068219}
-  agentName: Patient
+  agentName: Patient (1)
   currentAction: None
   actions: 
   goals: 
@@ -2899,8 +2899,6 @@ MonoBehaviour:
   targetTag: 
   duration: 5
   preConditions:
-  - key: atHospital
-    value: 1
   - key: hasCubicle
     value: 1
   afterEffects:

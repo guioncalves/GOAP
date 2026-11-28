@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class GetTreated : GAction
@@ -15,11 +14,14 @@ public class GetTreated : GAction
 
     public override bool PostPerform()
     {
-        GWorld.Instance.GetWorld().ModifyState("isTreated", 1);
+        agentBeliefs.ModifyState("isTreated", 1);
 
         agentBeliefs.ModifyState("isCured", 1);
 
         inventory.RemoveItem(target);
+
+        GWorld.Instance.GetWorld()
+            .ModifyState("TreatingPatient", -1);
 
         return true;
     }
