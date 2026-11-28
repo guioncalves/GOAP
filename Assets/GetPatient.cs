@@ -1,6 +1,3 @@
-
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class GetPatient : GAction
@@ -14,12 +11,12 @@ public class GetPatient : GAction
         if (target == null)
             return false;
 
-        Debug.Log("Enfermeira vai buscar: " + target.name);
-
         resource = GWorld.Instance.RemoveCubicle();
 
         if (resource != null)
+        {
             inventory.AddItem(resource);
+        }
         else
         {
             GWorld.Instance.AddPatient(target);
@@ -41,7 +38,8 @@ public class GetPatient : GAction
             Gagent patient = target.GetComponent<Gagent>();
 
             patient.inventory.AddItem(resource);
-            patient.beliefs.ModifyState("hasCubicle", 1);
+
+            GetComponent<GoToCubicle>().patient = patient;
         }
 
         return true;

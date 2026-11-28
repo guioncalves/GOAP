@@ -1,8 +1,9 @@
-
 using UnityEngine;
 
 public class GoToCubicle : GAction
 {
+    public Gagent patient;
+
     public override bool PrePerform()
     {
         target = inventory.FindItemWithTag("Cubicle");
@@ -17,11 +18,12 @@ public class GoToCubicle : GAction
     {
         GWorld.Instance.GetWorld().ModifyState("TreatingPatient", 1);
 
-        GWorld.Instance.AddCubicle(target);
+        if (patient != null)
+        {
+            patient.beliefs.ModifyState("hasCubicle", 1);
+        }
 
         inventory.RemoveItem(target);
-
-        GWorld.Instance.GetWorld().ModifyState("FreeCubicle", 1);
 
         return true;
     }
